@@ -1,3 +1,4 @@
+import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import type {ReactNode} from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
@@ -60,6 +61,8 @@ const PRODUCTS: ProductPrivacy[] = [
 ];
 
 export default function Confidentialite(): ReactNode {
+  const brokenLinks = useBrokenLinks();
+  PRODUCTS.forEach((p) => brokenLinks.collectAnchor(p.slug));
   return (
     <Layout
       title="Confidentialité"

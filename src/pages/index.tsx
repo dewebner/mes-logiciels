@@ -1,66 +1,69 @@
 import type {ReactNode} from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
-import useBaseUrl from '@docusaurus/useBaseUrl';
 
-const SOFTWARE = [
-  {
-    slug: 'mediaftp',
-    name: 'MediaFTP',
-    badge: 'Windows 10/11',
-    description:
-      'Médiacenter pour Windows : connectez votre serveur FTP/FTPS et lisez vos vidéos, musiques et images en streaming, sans les télécharger en entier.',
-    docsHref: '/docs/mediaftp',
-    repoHref: 'https://github.com/dewebner/MediaFTP',
-  },
+const RELEASES = 'https://github.com/dewebner/MediaFTP/releases/latest';
+
+const FILES = [
+  {name: 'Vacances à la mer.mp4', type: 'Vidéo'},
+  {name: 'Concert en direct.flac', type: 'Musique'},
+  {name: 'Album photo', type: 'Images'},
+];
+
+const FEATURES = [
+  ['Sans tout télécharger', 'Vos vidéos et musiques sont lues en streaming depuis votre serveur FTP ou FTPS.'],
+  ['Vous reprenez où vous étiez', 'Reprise de lecture, historique, favoris et liste de lecture.'],
+  ['Vos données restent chez vous', 'Aucun tracker, et les mots de passe sont chiffrés par Windows.'],
 ];
 
 export default function Home(): ReactNode {
   return (
     <Layout
-      title="Dewebner — Mes logiciels pour Windows"
-      description="Catalogue sobre des logiciels personnels publiés par Dewebner."
-    >
+      title="Mes logiciels pour Windows"
+      description="MediaFTP et les logiciels Windows publiés par DeWebNer.">
       <main>
-        {/* Hero sobre */}
-        <section className="site-hero">
-          <h1 className="site-hero__title">Mes logiciels pour Windows</h1>
-          <p className="site-hero__subtitle">
-            Une sélection de petits logiciels personnels, simples et utiles,
-            publiés en open source. Aucun tracker, aucune télémétrie — tout est
-            stocké localement sur votre machine.
-          </p>
-          <div className="site-hero__actions">
-            <Link className="button button--primary button--lg" to={useBaseUrl('/logiciels')}>
-              Voir les logiciels
-            </Link>
-            <Link
-              className="button button--secondary button--lg"
-              to={useBaseUrl('/blog')}
-            >
-              Lire les actualités
-            </Link>
+        <section className="hero-dw">
+          <div className="container hero-dw__grid">
+            <div>
+              <h1>Vos médias sur FTP, lus comme s’ils étaient sur votre PC</h1>
+              <p>MediaFTP est un médiacenter open source pour Windows 10 et 11.</p>
+              <div className="hero-dw__actions">
+                <Link className="button button--lg hero-dw__primary" href={RELEASES}>
+                  Télécharger MediaFTP
+                </Link>
+                <Link className="button button--lg hero-dw__ghost" to="/docs/mediaftp">
+                  Voir le fonctionnement
+                </Link>
+              </div>
+            </div>
+
+            <div className="player" role="img" aria-label="Illustration d’un lecteur parcourant un serveur FTP">
+              <div className="player__bar">ftp://mon-serveur/medias</div>
+              <ul>
+                {FILES.map((f) => (
+                  <li key={f.name}><span>{f.name}</span><small>{f.type}</small></li>
+                ))}
+              </ul>
+              <div className="player__controls">
+                <span className="player__play" />
+                <span className="player__track"><i /></span>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* Section logiciels à la une */}
-        <section className="container" style={{paddingBottom: '3rem'}}>
-          <div className="section--soft">
-            <h2 className="section__title">Logiciels à la une</h2>
-            <div className="software-grid">
-              {SOFTWARE.map((s) => (
-                <Link key={s.slug} className="software-card" to={s.docsHref}>
-                  <span className="software-card__badge">{s.badge}</span>
-                  <h3 className="software-card__title">{s.name}</h3>
-                  <p className="software-card__description">{s.description}</p>
-                  <div className="software-card__meta">
-                    <span>Open source</span>
-                    <span className="software-card__link">En savoir plus →</span>
-                  </div>
-                </Link>
-              ))}
+        <section className="container features-dw">
+          {FEATURES.map(([title, text]) => (
+            <div key={title}>
+              <h2>{title}</h2>
+              <p>{text}</p>
             </div>
-          </div>
+          ))}
+        </section>
+
+        <section className="container more-dw">
+          <p>Suivez les nouvelles versions et les prochains logiciels.</p>
+          <Link className="button button--secondary" to="/blog">Lire les actualités</Link>
         </section>
       </main>
     </Layout>
