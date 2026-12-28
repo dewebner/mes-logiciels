@@ -5,7 +5,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 const siteUrl = process.env.SITE_URL || 'https://dewebner-mes-logiciels.wasmer.app';
 
 const config: Config = {
-  title: 'Dewebner',
+  title: 'DeWebNer',
   tagline: 'Mes logiciels pour Windows',
   favicon: 'img/favicon.ico',
   url: siteUrl,
@@ -24,7 +24,7 @@ const config: Config = {
   themeConfig: {
     colorMode: {defaultMode: 'light', disableSwitch: true, respectPrefersColorScheme: false},
     navbar: {
-      title: 'Dewebner',
+      title: 'DeWebNer',
       logo: undefined,
       items: [
         {to: '/logiciels', label: 'Logiciels', position: 'left'},
