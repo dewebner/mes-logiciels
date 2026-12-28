@@ -1,0 +1,70 @@
+---
+id: mediaftp
+title: MediaFTP
+sidebar_position: 1
+---
+
+# MediaFTP
+
+Médiacenter pour **Windows 10/11 (64 bits)** : connectez votre serveur FTP ou FTPS et lisez vos vidéos, musiques et images en streaming — sans avoir à télécharger les fichiers en entier.
+
+> 📢 Cette page décrit la version **1.0.0** du logiciel (publiée sous l'ancien nom *MediaCenter*). Pour la dernière version avec installeur `.msi`, paramètres en onglets, import/export et thèmes animés, consultez la page [Releases](https://github.com/dewebner/MediaFTP/releases/latest).
+
+## Fonctions
+
+- **Plusieurs serveurs**, connexion automatique, mots de passe chiffrés par Windows
+- Vignettes, recherche, tri, favoris — vos fichiers ne sont jamais renommés
+- Vidéos, musiques et images ; pistes audio multiples et sous-titres
+- Reprise de lecture, historique, liste de lecture, *« Média suivant »*
+- Plein écran, mode cinéma, interface Big Picture, thèmes animés
+
+## Installation
+
+1. Ouvrez la page [Releases](https://github.com/dewebner/MediaFTP/releases/latest).
+2. Téléchargez `MediaFTP.exe` et placez-le dans un dossier à vous (évitez `Program Files`, qui restreint l'écriture).
+3. Lancez l'exécutable. Le premier démarrage est plus long.
+
+:::note Windows SmartScreen
+Le programme n'est pas signé numériquement. Si SmartScreen s'affiche, vérifiez que le fichier provient bien de cette page, puis cliquez sur *« Informations complémentaires »* → *« Exécuter quand même »*.
+:::
+
+Une version **Microsoft Store** est en cours de certification ; cette page sera mise à jour avec le lien du Store dès la publication.
+
+## Mise à jour
+
+Sur l'écran d'accueil, en bas à droite : *« Rechercher une mise à jour »*, puis *« Installer »* dès qu'une mise à jour apparaît. Vos réglages et votre historique sont conservés.
+
+## Vidéo d'introduction
+
+Désactivée par défaut. Dans **Paramètres**, choisissez une vidéo proposée ou ajoutez la vôtre au format `.mp4`.
+
+## Raccourcis
+
+| Action | Raccourci |
+| --- | --- |
+| Pause | Clic sur la vidéo, ou `Espace` |
+| Plein écran | Double-clic, ou `F` |
+| Volume | Molette, ou flèches haut/bas |
+| Reculer / avancer | Flèches gauche/droite |
+| Suivant / précédent | `N` / `B` |
+
+## Données et confidentialité
+
+Tout est enregistré dans le dossier `donnees/`, à côté du `.exe`. Ne le partagez pas : il contient vos serveurs et votre historique.
+
+Le FTP simple n'est pas chiffré : préférez **FTPS** pour vos échanges réseau.
+
+Voir aussi : [Politique de confidentialité complète](/confidentialite#mediaftp).
+
+## Crédits
+
+- [VLC / LibVLC](https://www.videolan.org/) — moteur de lecture vidéo
+- [LibVLCSharp](https://github.com/videolan/libvlcsharp) — wrapper .NET
+- [FluentFTP](https://github.com/robinrodricks/FluentFTP) — client FTP/FTPS
+
+Chacun sous sa propre licence.
+
+## Liens utiles
+
+- Dépôt : [github.com/dewebner/MediaFTP](https://github.com/dewebner/MediaFTP)
+- Dernière version : [Releases](https://github.com/dewebner/MediaFTP/releases/latest)

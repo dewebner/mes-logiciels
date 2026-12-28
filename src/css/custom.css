@@ -1,0 +1,304 @@
+/* ---------------------------------------------------------------
+ * Thème sobre — tons LinkedIn
+ * Couleurs principales :
+ *   - Bleu primaire  : #0a66c2 (LinkedIn blue)
+ *   - Bleu foncé     : #004182
+ *   - Fond page      : #f3f2ef
+ *   - Surface        : #ffffff
+ *   - Bordure        : #e0dfdc
+ *   - Texte          : rgba(0,0,0,0.9)
+ * --------------------------------------------------------------- */
+
+:root {
+  /* Couleurs primaires (calque léger → calque foncé) */
+  --ifm-color-primary: #0a66c2;
+  --ifm-color-primary-dark: #004182;
+  --ifm-color-primary-darker: #003366;
+  --ifm-color-primary-darkest: #00224d;
+  --ifm-color-primary-light: #378add;
+  --ifm-color-primary-lighter: #4d9be2;
+  --ifm-color-primary-lightest: #7eb4e8;
+
+  /* Surfaces et fonds */
+  --ifm-background-color: #f3f2ef;
+  --ifm-background-surface-color: #ffffff;
+
+  /* Typographie */
+  --ifm-font-color-base: rgba(0, 0, 0, 0.9);
+  --ifm-font-color-secondary: rgba(0, 0, 0, 0.6);
+  --ifm-heading-color: rgba(0, 0, 0, 0.9);
+
+  /* Liens */
+  --ifm-link-color: #0a66c2;
+  --ifm-link-hover-color: #004182;
+  --ifm-link-decoration: none;
+
+  /* Bordures */
+  --ifm-border-color: #e0dfdc;
+  --ifm-hr-border-color: #e0dfdc;
+
+  /* Cartes et surfaces élevées */
+  --ifm-card-background-color: #ffffff;
+  --ifm-card-border-radius: 8px;
+  --ifm-global-radius: 6px;
+
+  /* Navbar */
+  --ifm-navbar-background-color: #ffffff;
+  --ifm-navbar-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  --ifm-navbar-link-color: rgba(0, 0, 0, 0.75);
+  --ifm-navbar-link-hover-color: #0a66c2;
+  --ifm-navbar-link-active-color: #0a66c2;
+  --ifm-navbar-padding-vertical: 0.75rem;
+
+  /* Footer */
+  --ifm-footer-background-color: #f3f2ef;
+  --ifm-footer-color: rgba(0, 0, 0, 0.6);
+  --ifm-footer-link-color: rgba(0, 0, 0, 0.75);
+  --ifm-footer-link-hover-color: #0a66c2;
+  --ifm-footer-title-color: rgba(0, 0, 0, 0.9);
+
+  /* Boutons */
+  --ifm-button-background-color: #0a66c2;
+  --ifm-button-color: #ffffff;
+  --ifm-button-border-color: #0a66c2;
+  --ifm-button-hover-background-color: #004182;
+  --ifm-button-hover-border-color: #004182;
+  --ifm-button-hover-color: #ffffff;
+  --ifm-button-font-weight: 600;
+
+  --ifm-button-secondary-background-color: transparent;
+  --ifm-button-secondary-color: #0a66c2;
+  --ifm-button-secondary-border-color: #0a66c2;
+  --ifm-button-secondary-hover-background-color: rgba(112, 181, 249, 0.15);
+  --ifm-button-secondary-hover-color: #004182;
+  --ifm-button-secondary-hover-border-color: #004182;
+
+  /* Code */
+  --ifm-code-background: rgba(0, 0, 0, 0.06);
+  --ifm-code-color: #b30000;
+  --ifm-code-font-size: 90%;
+
+  /* Tables */
+  --ifm-table-border-color: #e0dfdc;
+  --ifm-table-stripe-background: #f9f9f7;
+
+  /* Sidebar (docs) */
+  --doc-sidebar-container-background-color: #f3f2ef;
+  --ifm-menu-color-active: #0a66c2;
+  --ifm-menu-color-background-active: rgba(112, 181, 249, 0.15);
+
+  /* Variables globales utiles */
+  --site-color-linkedin-blue: #0a66c2;
+  --site-color-bg: #f3f2ef;
+  --site-color-surface: #ffffff;
+  --site-color-border: #e0dfdc;
+  --site-color-text: rgba(0, 0, 0, 0.9);
+  --site-color-text-muted: rgba(0, 0, 0, 0.6);
+  --site-shadow-soft: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --site-shadow-hover: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* ---------------------------------------------------------------
+ * Typographie globale : sobre, lisible
+ * --------------------------------------------------------------- */
+html,
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ---------------------------------------------------------------
+ * Navbar : fine, épurée, sans ombre agressive
+ * --------------------------------------------------------------- */
+.navbar {
+  border-bottom: 1px solid var(--site-color-border);
+}
+
+.navbar__title {
+  font-weight: 600;
+  color: var(--site-color-text);
+}
+
+.navbar__link--active,
+.navbar__item--active .navbar__link {
+  color: var(--ifm-color-primary);
+}
+
+.navbar__link:hover {
+  color: var(--ifm-color-primary);
+}
+
+/* ---------------------------------------------------------------
+ * Footer : gris clair LinkedIn
+ * --------------------------------------------------------------- */
+.footer {
+  border-top: 1px solid var(--site-color-border);
+}
+
+.footer__title {
+  font-weight: 600;
+  color: var(--site-color-text);
+  margin-bottom: 0.5rem;
+}
+
+/* ---------------------------------------------------------------
+ * Boutons : coins légèrement arrondis
+ * --------------------------------------------------------------- */
+.button {
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------
+ * Page d'accueil : section hero sobre
+ * --------------------------------------------------------------- */
+.site-hero {
+  padding: 4rem 1rem 3rem;
+  text-align: center;
+}
+
+.site-hero__title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--site-color-text);
+  margin-bottom: 0.75rem;
+}
+
+.site-hero__subtitle {
+  font-size: 1.125rem;
+  color: var(--site-color-text-muted);
+  max-width: 640px;
+  margin: 0 auto 2rem;
+  line-height: 1.6;
+}
+
+.site-hero__actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ---------------------------------------------------------------
+ * Cartes logiciels
+ * --------------------------------------------------------------- */
+.software-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.software-card {
+  background: var(--site-color-surface);
+  border: 1px solid var(--site-color-border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: var(--site-shadow-soft);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+}
+
+.software-card:hover {
+  box-shadow: var(--site-shadow-hover);
+  text-decoration: none;
+  color: inherit;
+}
+
+.software-card__badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+  background: rgba(112, 181, 249, 0.12);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  align-self: flex-start;
+  margin-bottom: 0.75rem;
+}
+
+.software-card__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--site-color-text);
+  margin: 0 0 0.5rem;
+}
+
+.software-card__description {
+  color: var(--site-color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin: 0 0 1rem;
+  flex-grow: 1;
+}
+
+.software-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--site-color-text-muted);
+  border-top: 1px solid var(--site-color-border);
+  padding-top: 0.75rem;
+  margin-top: auto;
+}
+
+.software-card__link {
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------
+ * Sections
+ * --------------------------------------------------------------- */
+.section--soft {
+  background: var(--site-color-surface);
+  border: 1px solid var(--site-color-border);
+  border-radius: 8px;
+  padding: 2rem;
+  margin: 1.5rem 0;
+}
+
+.section__title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--site-color-text);
+}
+
+/* ---------------------------------------------------------------
+ * Liens utiles : GitHub-style sobre
+ * --------------------------------------------------------------- */
+a {
+  transition: color 0.12s ease;
+}
+
+/* ---------------------------------------------------------------
+ * Améliorations tables
+ * --------------------------------------------------------------- */
+table {
+  border-collapse: collapse;
+}
+
+th {
+  background: #f9f9f7;
+}
+
+/* ---------------------------------------------------------------
+ * Admonitions sobres
+ * --------------------------------------------------------------- */
+.admonition {
+  border-radius: 8px;
+  border-left-width: 4px;
+}
