@@ -49,7 +49,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Dewebner. Site créé avec Docusaurus, hébergé sur Wasmer Edge.`,
+      copyright: `Les logiciels de Jean-Jacques. Site créé avec Docusaurus, hébergé sur Wasmer Edge.`,
     },
     prism: {theme: prismThemes.github, darkTheme: prismThemes.dracula},
   } satisfies Preset.ThemeConfig,

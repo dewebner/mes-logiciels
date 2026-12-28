@@ -66,13 +66,13 @@ export default function Confidentialite(): ReactNode {
   return (
     <Layout
       title="Confidentialité"
-      description="Politique de confidentialité du site et de chaque logiciel publié par Dewebner."
+      description="Politique de confidentialité du site et de chaque logiciel publié par Jean-Jacques."
     >
       <main className="container" style={{padding: '3rem 1rem', maxWidth: 820}}>
         <header style={{marginBottom: '2rem'}}>
           <h1>Politique de confidentialité</h1>
           <p style={{color: 'var(--site-color-text-muted)', lineHeight: 1.6}}>
-            Cette page décrit comment le site <strong>dewebner-mes-logiciels</strong> et
+            Cette page décrit comment le site <strong>DeWebNer</strong> et
             chaque logiciel publié traitent vos données. La règle est simple :
             aucune donnée n'est collectée à des fins commerciales ou
             publicitaires.
