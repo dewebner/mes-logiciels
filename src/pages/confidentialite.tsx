@@ -58,6 +58,48 @@ const PRODUCTS: ProductPrivacy[] = [
       href: '/docs/mediaftp',
     },
   },
+  {
+    slug: 'jobtrace',
+    name: 'JobTrace',
+    intro:
+      'JobTrace est un logiciel gratuit de suivi de recherche d\'emploi (candidatures, contacts, relances, courriers). Il fonctionne hors ligne : aucune donnée n\'est envoyée vers un serveur, aucun compte n\'est nécessaire et aucun traceur n\'est présent. Les affirmations ci-dessous sont vérifiables dans le code publié sur GitHub.',
+    bullets: [
+      {
+        label: 'Stockage local uniquement',
+        text:
+          'Vos candidatures, contacts, relances, courriers et modèles de lettres sont enregistrés sur votre appareil : `donnees\\jobtrace.json` à côté de l\'exécutable en version portable, `%APPDATA%\\JobTrace\\donnees\\` en version installée, `%LOCALAPPDATA%\\JobTrace\\donnees\\` en version Microsoft Store, et le stockage local du navigateur (IndexedDB) en version PWA.',
+      },
+      {
+        label: 'Pas de télémétrie, pas de compte',
+        text:
+          'Le logiciel n\'envoie rien sur un serveur et ne demande ni compte ni adresse e-mail. La seule connexion sortante est la recherche de mise à jour, adressée à l\'API GitHub (`api.github.com/repos/dewebner/JobTrace`). Le logiciel ne se connecte à aucun site d\'emploi ni à aucun organisme.',
+      },
+      {
+        label: 'Vos coordonnées restent locales',
+        text:
+          'Nom, adresse, téléphone, e-mail et identifiant France Travail que vous saisissez dans les réglages servent uniquement à imprimer vos propres courriers et exports. Ils restent dans le fichier de données local et ne sont jamais transmis.',
+      },
+      {
+        label: 'Aucune reconnexion à un service externe',
+        text:
+          'Le logiciel ne se connecte pas aux portails de recrutement, aux agences ou à France Travail. Les importations se font depuis vos propres fichiers (Excel, CSV, JSON) et les exports sont écrits sur votre disque ou dans votre presse-papiers.',
+      },
+      {
+        label: 'Sauvegarde à vous',
+        text:
+          'Vos données vous appartiennent : exportez régulièrement une sauvegarde JSON depuis l\'écran « Import, réglages & sauvegarde ». Ce fichier contient l\'ensemble de vos données : ne le confiez pas et ne le partagez pas. En cas de perte de l\'ordinateur, c\'est la seule façon de retrouver votre suivi.',
+      },
+      {
+        label: 'Captures d\'écran du site',
+        text:
+          'Les captures d\'écran publiées sur ce site utilisent des données de démonstration entièrement fictives : noms, entreprises, numéros de téléphone et dates ont été remplacés. Aucune information personnelle réelle n\'y figure.',
+      },
+    ],
+    link: {
+      label: 'Voir la documentation de JobTrace',
+      href: '/docs/jobtrace',
+    },
+  },
 ];
 
 export default function Confidentialite(): ReactNode {

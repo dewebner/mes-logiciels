@@ -1,12 +1,58 @@
-// Pour ajouter un logiciel, copiez un bloc { … } et changez ses valeurs.
-export const LOGICIELS = [
+/**
+ * Catalogue des logiciels publiés.
+ *
+ * Pour ajouter un logiciel, copiez un bloc { … } et changez ses valeurs.
+ *   - `image`   : capture d'écran principale (affichée en grand à gauche)
+ *   - `images`  : captures supplémentaires (facultatif) — vignettes de la galerie
+ */
+export type Logiciel = {
+  name: string;
+  system: string;
+  description: string;
+  logo: string;
+  image: string;
+  images?: {src: string; alt: string}[];
+  docs: string;
+  download: string;
+};
+
+export const LOGICIELS: Logiciel[] = [
   {
     name: 'MediaFTP v1.3.6',
     system: 'Windows 10/11',
-    description: 'Médiacenter pour lire les vidéos, musiques et images de votre serveur FTP ou FTPS.',
+    description:
+      'Médiacenter pour lire les vidéos, musiques et images de votre serveur FTP ou FTPS.',
     logo: '/img/logo-mediaftp.png',
     image: '/img/mediaftp-bibliotheque.jpg',
     docs: '/docs/mediaftp',
     download: 'https://github.com/dewebner/MediaFTP/releases/latest',
+  },
+  {
+    name: 'JobTrace v1.0.1',
+    system: 'Windows 10/11 · PWA · Microsoft Store',
+    description:
+      'Logiciel gratuit de suivi de recherche d’emploi : candidatures, contacts, relances et courriers — tout reste sur votre machine.',
+    logo: '/img/jobtrace-logo.png',
+    image: '/img/jobtrace-1-tableau-de-bord.png',
+    images: [
+      {
+        src: '/img/jobtrace-2-candidatures.png',
+        alt: 'Onglet Candidatures : liste des candidatures, filtres par statut et recherche',
+      },
+      {
+        src: '/img/jobtrace-3-contacts-relances.png',
+        alt: 'Onglet Contacts et relances : historique par agence et bouton « Relance faite »',
+      },
+      {
+        src: '/img/jobtrace-4-entreprises-demarchees.png',
+        alt: 'Onglet Entreprises démarchées : synthèse et exports Excel, CSV et PDF',
+      },
+      {
+        src: '/img/jobtrace-5-courriers.png',
+        alt: 'Onglet Courriers : modèle de lettre pré-rempli et export Word ou PDF',
+      },
+    ],
+    docs: '/docs/jobtrace',
+    download: 'https://github.com/dewebner/JobTrace/releases/latest',
   },
 ];

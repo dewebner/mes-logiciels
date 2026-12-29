@@ -1,0 +1,153 @@
+---
+id: jobtrace
+title: JobTrace
+sidebar_position: 2
+---
+
+# JobTrace
+
+<img src="/img/jobtrace-logo.png" alt="Logo de JobTrace" width="96" />
+
+Logiciel **gratuit** et **entièrement en français** pour une seule personne en recherche
+d'emploi (demandeur d'emploi ou intérimaire) : tracez vos **candidatures**, vos **contacts**
+et vos **relances**, préparez vos **courriers** et vos **bilans** de recherche.
+
+> 🔒 Vos données ne quittent jamais votre machine : aucun serveur, aucun compte,
+> aucun traceur.
+
+## Captures d'écran
+
+Les captures ci-dessous utilisent des **données de démonstration fictives**
+(« Agence Beta », « Mme Petit », « Portail Delta »…) : aucune information
+personnelle réelle n'y figure.
+
+### Tableau de bord
+
+Relances du jour, relances en retard, candidatures du mois et entretiens à venir.
+
+![Tableau de bord de JobTrace](/img/jobtrace-1-tableau-de-bord.png)
+
+### Candidatures
+
+Recherche, filtres par statut, tri, doublons signalés et accès direct à la rédaction
+de la lettre.
+
+![Onglet Candidatures de JobTrace](/img/jobtrace-2-candidatures.png)
+
+### Contacts et relances
+
+Historique regroupé par agence, bouton « Relance faite », notes de contact.
+
+![Onglet Contacts et relances de JobTrace](/img/jobtrace-3-contacts-relances.png)
+
+### Entreprises démarchées
+
+Liste construite automatiquement à partir de vos candidatures et contacts, avec synthèse
+et exports Excel, CSV et PDF.
+
+![Onglet Entreprises démarchées de JobTrace](/img/jobtrace-4-entreprises-demarchees.png)
+
+### Courriers
+
+Modèles de lettre modifiables, champs remplis automatiquement, export Word ou PDF.
+
+![Onglet Courriers de JobTrace](/img/jobtrace-5-courriers.png)
+
+## Fonctionnalités
+
+- **Tableau de bord** — relances du jour, relances en retard, candidatures du mois,
+  entretiens à venir.
+- **Candidatures** — recherche, filtres par statut / spontanée / période, tri, doublons
+  signalés, liaison avec les lettres.
+- **Contacts et relances** — historique par agence, relance téléphonique ou écrite,
+  bouton « Relance faite ».
+- **Entreprises démarchées** — liste automatique, synthèse, exports Excel / CSV / PDF.
+- **Courriers** — 4 modèles (bilan de recherche, candidature spontanée, réponse à une
+  offre, relance), champs automatiques, export Word / PDF, historique.
+- **Import / réglages / sauvegarde** — import Excel, CSV ou JSON, modèles vierges,
+  annulation d'import, sauvegarde complète.
+
+## Versions disponibles
+
+| Version | Pour qui | Où sont les données | Mises à jour |
+| --- | --- | --- | --- |
+| **PWA** | Navigateur, mobile, tablette | Stockage local (IndexedDB) | Gérées par le navigateur |
+| **Portable** (`JobTrace.exe`) | Clé USB, sans installation | `donnees\jobtrace.json` à côté de l'exécutable | **Automatiques** depuis GitHub |
+| **Installée** (`.msi`) | Installation classique | `%APPDATA%\JobTrace\donnees\jobtrace.json` | Signalées dans le logiciel |
+| **Microsoft Store** | Installation depuis le Store | `%LOCALAPPDATA%\JobTrace\donnees\jobtrace.json` | Gérées par le Store |
+
+Le fichier de sauvegarde JSON est identique pour toutes les versions : vous pouvez
+exporter depuis la version portable et restaurer dans la version installée, et inversement.
+
+## Installation
+
+### Version portable (recommandée)
+
+1. Ouvrez la page [Releases](https://github.com/dewebner/JobTrace/releases/latest).
+2. Téléchargez **`JobTrace.exe`** (environ 5 Mo).
+3. Placez-le dans un dossier à vous, par exemple `Documents\JobTrace\`, puis lancez-le.
+
+Au premier enregistrement, un dossier `donnees\` est créé juste à côté de l'exécutable :
+ne le déplacez pas séparément.
+
+### Version installée (`.msi`)
+
+1. Téléchargez **`JobTrace_<version>_x64.msi`** sur la page [Releases](https://github.com/dewebner/JobTrace/releases/latest).
+2. Suivez l'assistant (Suivant → Installer).
+
+## Mise à jour
+
+En version portable, JobTrace signale les nouvelles versions et propose
+**« Installer la version x.y.z »** : le nouvel exécutable est téléchargé, son empreinte
+SHA-256 est vérifiée, puis il remplace l'ancien et redémarre. Le dossier `donnees\`
+n'est pas touché.
+
+En version `.msi`, le logiciel signale la mise à jour et ouvre la page GitHub Releases.
+En version Microsoft Store, c'est le Store qui gère les mises à jour.
+
+## Courriers
+
+Quatre modèles modifiables sont fournis : **bilan de recherche** (pour le conseiller),
+**candidature spontanée**, **réponse à une offre** et **relance**. Chacun peut être
+modifié librement : les modèles enregistrés ne sont jamais écrasés par une mise à jour.
+
+Les champs `{{nom}}`, `{{entreprise}}`, `{{postes}}`, `{{accroche}}`… sont remplis
+automatiquement à partir de vos données, et le texte reste entièrement modifiable ensuite.
+
+La formule d'appel est déduite du destinataire saisi (« Monsieur Durand, »,
+« Madame Durand, »…) — le tutoiement n'est jamais employé.
+
+**Rien n'est envoyé.** Le logiciel produit un fichier ou met le texte dans le
+presse-papiers : c'est vous qui décidez de l'envoyer.
+
+## Exports
+
+- **Excel (.xlsx)** — un onglet « Démarches » et un onglet « Synthèse », prêts à imprimer.
+- **CSV** — séparateur `;`, compatible Excel français, accents préservés.
+- **Impression / PDF** — récapitulatif de candidature au format A4.
+- **Word (.docx)** et **PDF** — courrier A4 portrait, texte justifié, tableau des
+  démarches en annexe si demandé.
+
+## Données et confidentialité
+
+Tout reste sur votre appareil. Le logiciel n'établit aucune connexion vers un serveur :
+la seule requête sortante est la recherche de mise à jour, adressée à l'API GitHub
+(`api.github.com/repos/dewebner/JobTrace`).
+
+Le logiciel ne se connecte à aucun site d'emploi ni à aucun organisme.
+
+Voir aussi : [Politique de confidentialité complète](/confidentialite#jobtrace).
+
+## Crédits
+
+- [Tauri 2](https://tauri.app/) — coque native (Rust + WebView2)
+- [React](https://react.dev/) et [Vite](https://vite.dev/) — interface
+- [ExcelJS](https://github.com/exceljs/exceljs) — export Excel
+- [docx](https://github.com/dolanmiu/docx) et [jsPDF](https://github.com/parallax/jsPDF) — export Word et PDF
+
+Chacun sous sa propre licence.
+
+## Liens utiles
+
+- Dépôt : [github.com/dewebner/JobTrace](https://github.com/dewebner/JobTrace)
+- Dernière version : [Releases](https://github.com/dewebner/JobTrace/releases/latest)

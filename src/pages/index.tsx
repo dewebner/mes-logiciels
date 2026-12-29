@@ -16,7 +16,7 @@ export default function Home(): ReactNode {
         </section>
         <section className="container vitrine">
           <h2>Mes logiciels</h2>
-          <Catalogue />
+          <Catalogue showGallery={false} />
         </section>
       </main>
     </Layout>
