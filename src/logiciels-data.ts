@@ -3,8 +3,16 @@
  *
  * Pour ajouter un logiciel, copiez un bloc { … } et changez ses valeurs.
  *   - `image`   : capture d'écran principale (affichée en grand à gauche)
- *   - `images`  : captures supplémentaires (facultatif) — vignettes de la galerie
+ *   - `images`  : captures supplémentaires (facultatif) : vignettes de la galerie
+ *   - `sources` : points de téléchargement (Microsoft Store, GitHub, etc.)
  */
+export type Source = {
+  label: string;
+  href: string;
+  icon: string;
+  kind: 'primary' | 'secondary';
+};
+
 export type Logiciel = {
   name: string;
   system: string;
@@ -12,26 +20,39 @@ export type Logiciel = {
   logo: string;
   image: string;
   images?: {src: string; alt: string}[];
+  sources: Source[];
   docs: string;
-  download: string;
 };
 
 export const LOGICIELS: Logiciel[] = [
   {
-    name: 'MediaFTP v1.3.6',
+    name: 'MediaFTP v1.3.8',
     system: 'Windows 10/11',
     description:
       'Médiacenter pour lire les vidéos, musiques et images de votre serveur FTP ou FTPS.',
     logo: '/img/logo-mediaftp.png',
     image: '/img/mediaftp-bibliotheque.jpg',
+    sources: [
+      {
+        label: 'Microsoft Store',
+        href: 'ms-windows-store://pdp/?productid=9N0B6B407HW2',
+        icon: '/img/microsoft-store.svg',
+        kind: 'primary',
+      },
+      {
+        label: 'GitHub',
+        href: 'https://github.com/dewebner/MediaFTP/releases/latest',
+        icon: '/img/github.svg',
+        kind: 'secondary',
+      },
+    ],
     docs: '/docs/mediaftp',
-    download: 'https://github.com/dewebner/MediaFTP/releases/latest',
   },
   {
     name: 'JobTrace v1.0.1',
-    system: 'Windows 10/11 · PWA · Microsoft Store',
+    system: 'Windows 10/11 · PWA',
     description:
-      'Logiciel gratuit de suivi de recherche d’emploi : candidatures, contacts, relances et courriers — tout reste sur votre machine.',
+      'Logiciel gratuit de suivi de recherche d’emploi : candidatures, contacts, relances et courriers, tout reste sur votre machine.',
     logo: '/img/jobtrace-logo.png',
     image: '/img/jobtrace-1-tableau-de-bord.png',
     images: [
@@ -52,7 +73,14 @@ export const LOGICIELS: Logiciel[] = [
         alt: 'Onglet Courriers : modèle de lettre pré-rempli et export Word ou PDF',
       },
     ],
+    sources: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/dewebner/JobTrace/releases/latest',
+        icon: '/img/github.svg',
+        kind: 'primary',
+      },
+    ],
     docs: '/docs/jobtrace',
-    download: 'https://github.com/dewebner/JobTrace/releases/latest',
   },
 ];

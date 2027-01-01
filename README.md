@@ -1,34 +1,68 @@
-# Docusaurus starter for Wasmer Edge
+# DeWebNer : mes logiciels
 
-A Docusaurus 3 documentation site with docs, a blog and search-friendly static pages, served from Wasmer Edge.
+Le site de présentation des logiciels Windows de Jean-Jacques, construit avec
+[Docusaurus 3](https://docusaurus.io/) et hébergé sur
+[Wasmer Edge](https://wasmer.io/).
 
-After catalog registration, [deploy this template](https://wasmer.io/templates/docusaurus-starter) from the Wasmer templates page.
+- **Page d'accueil** : présentation et liens vers les downloads.
+- **Logiciels** : le catalogue complet, avec aperçu de chaque logiciel.
+- **Confidentialité** : comment chaque logiciel traite vos données.
+- **Actualités** : les nouveautés, sous forme de billets de blog.
 
-## How it works
+## Logiciels publiés
 
-- Write docs in `docs/` and posts in `blog/`; the sidebar comes from `sidebars.ts`.
-- Site title, links and footer are in `docusaurus.config.ts`.
-- `npm run build` writes the site to `build/`, which Wasmer serves as a static site.
+| Logiciel | Description | Liens |
+| --- | --- | --- |
+| [MediaFTP](https://github.com/dewebner/MediaFTP) | Médiacenter FTP/FTPS pour Windows | [Microsoft Store](ms-windows-store://pdp/?productid=9N0B6B407HW2) · [GitHub](https://github.com/dewebner/MediaFTP/releases/latest) |
+| [JobTrace](https://github.com/dewebner/JobTrace) | Suivi de recherche d'emploi | [GitHub](https://github.com/dewebner/JobTrace/releases/latest) |
 
-## Set your site URL
+## Structure
 
-Sitemaps, RSS/Atom feeds and canonical links need your app's public address, which is not known when the site is built. Set it before publishing, either as a `SITE_URL` build variable (for example `SITE_URL=https://my-docs.wasmer.app npm run build`) or by giving `siteUrl` a default in `docusaurus.config.ts` (`process.env.SITE_URL || 'https://my-docs.wasmer.app'`). Without a site URL, the build skips `sitemap.xml` and the blog feeds instead of publishing them with wrong links, and canonical links point at `http://localhost:3000`.
+```
+docs/          une page de documentation par logiciel (sidebars.ts les ordonne)
+blog/          les actualités
+src/pages/     accueil, catalogue, confidentialité
+src/components/Catalogue.tsx   rendu des fiches, alimenté par src/logiciels-data.ts
+src/css/custom.css             thème sobre (palette LinkedIn)
+static/img/    logos et captures d'écran
+```
 
-## Run it locally
+Pour ajouter un logiciel : ajoutez un bloc dans `src/logiciels-data.ts`, une section dans
+`src/pages/confidentialite.tsx` et un identifiant dans `sidebars.ts`.
+
+## Developper en local
 
 ```bash
 npm install
-npm start
+npm run dev     # http://localhost:3000
 ```
 
-Then open http://localhost:3000/.
+Autres scripts :
 
-To check the production build, run `npm run build` and look in `build/`.
+```bash
+npm run build   # build de production dans build/
+npm run serve   # sert le build sur http://localhost:3000
+npm run typecheck
+```
 
-Catalog registration follows source merge; this PR does not publish the catalog entry. Dependencies are locked in `package-lock.json`; run `npm install` after changing `package.json` and commit the updated lockfile.
+## URL du site
 
-## Shared UI
+Le sitemap, les flux RSS/Atom et les liens canoniques ont besoin de l'adresse publique du
+site. Elle est lue dans la variable d'environnement `SITE_URL`, avec la valeur de repli
+définie dans `docusaurus.config.ts` :
 
-The homepage uses the shared Wasmer starter components in `_shared/starter-ui/DESIGN.md`. Docusaurus provides its canonical shared layout, navigation, mobile menu, documentation, blog and footer. Supported theme tokens set the neutral palette; page-local CSS does not replace controls or surfaces.
+```bash
+SITE_URL=https://dewebner-mes-logiciels.wasmer.app npm run build
+```
 
-Run `node scripts/sync-starter-ui.mjs --check js-docusaurus-starter/src/starter-ui.js` at the repository root to verify the generated component copy.
+Sans cette variable, `build/` ne contient ni `sitemap.xml` ni les flux du blog, et les
+liens canoniques pointent vers `http://localhost:3000`.
+
+## Notes Wasmer
+
+- Wasmer reconstruit le site à chaque push sur `main` et sert le contenu de `build/`.
+- Les dépendances sont verrouillées dans `package-lock.json` : après toute modification de
+  `package.json`, lancez `npm install` et commitez le fichier de verrouillage mis à jour.
+- `src/starter-ui.js` est une copie générée de l'UI partagée du starter Wasmer. Ne la
+  modifiez pas à la main : utilisez `node scripts/sync-starter-ui.mjs` depuis la racine
+  du dépôt d'origine.

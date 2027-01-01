@@ -25,7 +25,7 @@ const PRODUCTS: ProductPrivacy[] = [
     slug: 'mediaftp',
     name: 'MediaFTP',
     intro:
-      'MediaFTP est un logiciel Windows qui se connecte à votre propre serveur FTP ou FTPS pour y lire vos médias. Le logiciel est open source : toutes les affirmations ci-dessous sont vérifiables dans le code publié sur GitHub.',
+      'MediaFTP est un logiciel Windows qui se connecte à votre propre serveur FTP ou FTPS pour y lire vos médias. Il est distribué gratuitement via le Microsoft Store et les versions releases publiées sur GitHub.',
     bullets: [
       {
         label: 'Stockage local uniquement',
@@ -40,7 +40,7 @@ const PRODUCTS: ProductPrivacy[] = [
       {
         label: 'Pas de télémétrie',
         text:
-          'Le logiciel n\'établit aucune connexion sortante autre que vers les serveurs FTP/FTPS que vous avez configurés vous-même.',
+          'Le logiciel n\'envoie aucune donnée personnelle vers un serveur. Hormis les connexions vers les serveurs FTP/FTPS que vous avez configurés vous-même, la seule requête sortante est la recherche de mise à jour, adressée à GitHub.',
       },
       {
         label: 'Réseau : préférez FTPS',
@@ -62,12 +62,12 @@ const PRODUCTS: ProductPrivacy[] = [
     slug: 'jobtrace',
     name: 'JobTrace',
     intro:
-      'JobTrace est un logiciel gratuit de suivi de recherche d\'emploi (candidatures, contacts, relances, courriers). Il fonctionne hors ligne : aucune donnée n\'est envoyée vers un serveur, aucun compte n\'est nécessaire et aucun traceur n\'est présent. Les affirmations ci-dessous sont vérifiables dans le code publié sur GitHub.',
+      'JobTrace est un logiciel gratuit de suivi de recherche d\'emploi (candidatures, contacts, relances, courriers). Il fonctionne hors ligne : vos données ne sont jamais envoyées vers un serveur, aucun compte n\'est nécessaire et aucun traceur n\'est présent. Il est distribué gratuitement via les versions releases publiées sur GitHub.',
     bullets: [
       {
         label: 'Stockage local uniquement',
         text:
-          'Vos candidatures, contacts, relances, courriers et modèles de lettres sont enregistrés sur votre appareil : `donnees\\jobtrace.json` à côté de l\'exécutable en version portable, `%APPDATA%\\JobTrace\\donnees\\` en version installée, `%LOCALAPPDATA%\\JobTrace\\donnees\\` en version Microsoft Store, et le stockage local du navigateur (IndexedDB) en version PWA.',
+          'Vos candidatures, contacts, relances, courriers et modèles de lettres sont enregistrés sur votre appareil : `donnees\\jobtrace.json` à côté de l\'exécutable en version portable, `%APPDATA%\\JobTrace\\donnees\\` en version installée, `%LOCALAPPDATA%\\JobTrace\\donnees\\` en version Microsoft Store (encore en cours de soumission), et le stockage local du navigateur (IndexedDB) en version PWA.',
       },
       {
         label: 'Pas de télémétrie, pas de compte',

@@ -12,6 +12,13 @@ Logiciel **gratuit** et **entièrement en français** pour une seule personne en
 d'emploi (demandeur d'emploi ou intérimaire) : tracez vos **candidatures**, vos **contacts**
 et vos **relances**, préparez vos **courriers** et vos **bilans** de recherche.
 
+<div className="boutons-store">
+  <a className="bouton-store bouton-store--primary" href="https://github.com/dewebner/JobTrace/releases/latest" target="_blank" rel="noopener noreferrer">
+    <img src="/img/github.svg" width="20" height="20" alt="" />
+    GitHub
+  </a>
+</div>
+
 > 🔒 Vos données ne quittent jamais votre machine : aucun serveur, aucun compte,
 > aucun traceur.
 
@@ -55,16 +62,16 @@ Modèles de lettre modifiables, champs remplis automatiquement, export Word ou P
 
 ## Fonctionnalités
 
-- **Tableau de bord** — relances du jour, relances en retard, candidatures du mois,
+- **Tableau de bord** : relances du jour, relances en retard, candidatures du mois,
   entretiens à venir.
-- **Candidatures** — recherche, filtres par statut / spontanée / période, tri, doublons
+- **Candidatures** : recherche, filtres par statut / spontanée / période, tri, doublons
   signalés, liaison avec les lettres.
-- **Contacts et relances** — historique par agence, relance téléphonique ou écrite,
+- **Contacts et relances** : historique par agence, relance téléphonique ou écrite,
   bouton « Relance faite ».
-- **Entreprises démarchées** — liste automatique, synthèse, exports Excel / CSV / PDF.
-- **Courriers** — 4 modèles (bilan de recherche, candidature spontanée, réponse à une
+- **Entreprises démarchées** : liste automatique, synthèse, exports Excel / CSV / PDF.
+- **Courriers** : 4 modèles (bilan de recherche, candidature spontanée, réponse à une
   offre, relance), champs automatiques, export Word / PDF, historique.
-- **Import / réglages / sauvegarde** — import Excel, CSV ou JSON, modèles vierges,
+- **Import / réglages / sauvegarde** : import Excel, CSV ou JSON, modèles vierges,
   annulation d'import, sauvegarde complète.
 
 ## Versions disponibles
@@ -74,7 +81,7 @@ Modèles de lettre modifiables, champs remplis automatiquement, export Word ou P
 | **PWA** | Navigateur, mobile, tablette | Stockage local (IndexedDB) | Gérées par le navigateur |
 | **Portable** (`JobTrace.exe`) | Clé USB, sans installation | `donnees\jobtrace.json` à côté de l'exécutable | **Automatiques** depuis GitHub |
 | **Installée** (`.msi`) | Installation classique | `%APPDATA%\JobTrace\donnees\jobtrace.json` | Signalées dans le logiciel |
-| **Microsoft Store** | Installation depuis le Store | `%LOCALAPPDATA%\JobTrace\donnees\jobtrace.json` | Gérées par le Store |
+| **Microsoft Store** *(en cours de soumission)* | Installation depuis le Store | `%LOCALAPPDATA%\JobTrace\donnees\jobtrace.json` | Gérées par le Store |
 
 Le fichier de sauvegarde JSON est identique pour toutes les versions : vous pouvez
 exporter depuis la version portable et restaurer dans la version installée, et inversement.
@@ -103,7 +110,7 @@ SHA-256 est vérifiée, puis il remplace l'ancien et redémarre. Le dossier `don
 n'est pas touché.
 
 En version `.msi`, le logiciel signale la mise à jour et ouvre la page GitHub Releases.
-En version Microsoft Store, c'est le Store qui gère les mises à jour.
+La version Microsoft Store, en cours de soumission, sera mise à jour par le Store lui-même.
 
 ## Courriers
 
@@ -115,17 +122,17 @@ Les champs `{{nom}}`, `{{entreprise}}`, `{{postes}}`, `{{accroche}}`… sont rem
 automatiquement à partir de vos données, et le texte reste entièrement modifiable ensuite.
 
 La formule d'appel est déduite du destinataire saisi (« Monsieur Durand, »,
-« Madame Durand, »…) — le tutoiement n'est jamais employé.
+« Madame Durand, »…). Le tutoiement n'est jamais employé.
 
 **Rien n'est envoyé.** Le logiciel produit un fichier ou met le texte dans le
 presse-papiers : c'est vous qui décidez de l'envoyer.
 
 ## Exports
 
-- **Excel (.xlsx)** — un onglet « Démarches » et un onglet « Synthèse », prêts à imprimer.
-- **CSV** — séparateur `;`, compatible Excel français, accents préservés.
-- **Impression / PDF** — récapitulatif de candidature au format A4.
-- **Word (.docx)** et **PDF** — courrier A4 portrait, texte justifié, tableau des
+- **Excel (.xlsx)** : un onglet « Démarches » et un onglet « Synthèse », prêts à imprimer.
+- **CSV** : séparateur `;`, compatible Excel français, accents préservés.
+- **Impression / PDF** : récapitulatif de candidature au format A4.
+- **Word (.docx)** et **PDF** : courrier A4 portrait, texte justifié, tableau des
   démarches en annexe si demandé.
 
 ## Données et confidentialité
@@ -140,10 +147,10 @@ Voir aussi : [Politique de confidentialité complète](/confidentialite#jobtrace
 
 ## Crédits
 
-- [Tauri 2](https://tauri.app/) — coque native (Rust + WebView2)
-- [React](https://react.dev/) et [Vite](https://vite.dev/) — interface
-- [ExcelJS](https://github.com/exceljs/exceljs) — export Excel
-- [docx](https://github.com/dolanmiu/docx) et [jsPDF](https://github.com/parallax/jsPDF) — export Word et PDF
+- [Tauri 2](https://tauri.app/) : coque native (Rust + WebView2)
+- [React](https://react.dev/) et [Vite](https://vite.dev/) : interface
+- [ExcelJS](https://github.com/exceljs/exceljs) : export Excel
+- [docx](https://github.com/dolanmiu/docx) et [jsPDF](https://github.com/parallax/jsPDF) : export Word et PDF
 
 Chacun sous sa propre licence.
 

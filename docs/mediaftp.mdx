@@ -8,21 +8,44 @@ sidebar_position: 1
 
 <img src="/img/logo-mediaftp.png" alt="Logo de MediaFTP" width="96" />
 
-Médiacenter pour **Windows 10/11 (64 bits)** : connectez votre serveur FTP ou FTPS et lisez vos vidéos, musiques et images en streaming — sans avoir à télécharger les fichiers en entier.
+Médiacenter pour **Windows 10/11 (64 bits)** : connectez votre serveur FTP ou FTPS et lisez vos vidéos, musiques et images en streaming, sans avoir à télécharger les fichiers en entier.
 
-> 📢 Cette page décrit la version **1.0.0** du logiciel (publiée sous l'ancien nom *MediaCenter*). Pour la dernière version avec installeur `.msi`, paramètres en onglets, import/export et thèmes animés, consultez la page [Releases](https://github.com/dewebner/MediaFTP/releases/latest).
+<div className="boutons-store">
+  <a className="bouton-store bouton-store--primary" href="ms-windows-store://pdp/?productid=9N0B6B407HW2">
+    <img src="/img/microsoft-store.svg" width="20" height="20" alt="" />
+    Microsoft Store
+  </a>
+  <a className="bouton-store" href="https://github.com/dewebner/MediaFTP/releases/latest" target="_blank" rel="noopener noreferrer">
+    <img src="/img/github.svg" width="20" height="20" alt="" />
+    GitHub
+  </a>
+</div>
+
+:::info Version 1.3.8
+Cette page décrit la version **1.3.8**, la plus récente. Le logiciel s'appelait auparavant **MediaCenter** ; la version 1.0.0 reste disponible dans les [archives GitHub](https://github.com/dewebner/MediaFTP/releases).
+:::
 
 ## Fonctions
 
 - **Plusieurs serveurs**, connexion automatique, mots de passe chiffrés par Windows
-- Vignettes, recherche, tri, favoris — vos fichiers ne sont jamais renommés
+- Vignettes, recherche, tri, favoris : vos fichiers ne sont jamais renommés
 - Vidéos, musiques et images ; pistes audio multiples et sous-titres
 - Reprise de lecture, historique, liste de lecture, *« Média suivant »*
 - Plein écran, mode cinéma, interface Big Picture, thèmes animés
+- **Téléchargement** d'un média ou d'un dossier entier, avec copie locale lue en priorité
+- **Affiches de dossiers** : le titre est déduit des médias, pour les séries comme pour les films
+- Durée du saut réglable de 5 à 30 secondes, position affichée pendant le déplacement du curseur
+- Tampon de lecture réglable de 0,5 à 10 secondes
 
 ## Aperçu
 
-![Paramètres d’un serveur dans MediaFTP](/img/mediaftp-serveur.jpg)
+![Navigateur de médias dans MediaFTP](/img/mediaftp-bibliotheque.jpg)
+
+*Le navigateur de médias : un dossier de votre serveur, avec pochettes et accès rapide à la playlist et aux favoris.*
+
+![Paramètres d'un serveur dans MediaFTP](/img/mediaftp-serveur.jpg)
+
+*Les paramètres d'un serveur : hôte, port, identifiants, dossier de départ et niveau de sécurité.*
 
 ## Configuration requise
 
@@ -33,23 +56,32 @@ Médiacenter pour **Windows 10/11 (64 bits)** : connectez votre serveur FTP ou F
 | Mémoire | 4 Go de RAM |
 | Carte graphique | Compatible DirectX 11, 512 Mo de mémoire vidéo |
 
-Le paquet (environ 164 Mo) est autonome : aucune installation de .NET n’est nécessaire.
+Le paquet est autonome : aucune installation de .NET n'est nécessaire.
 
 ## Installation
 
+### Microsoft Store (recommandé)
+
+Le bouton ci-dessus ouvre la fiche du Store. L'installation, les mises à jour et la signature numérique sont gérées par Microsoft.
+
+### Version portable
+
 1. Ouvrez la page [Releases](https://github.com/dewebner/MediaFTP/releases/latest).
-2. Téléchargez `MediaFTP.exe` et placez-le dans un dossier à vous (évitez `Program Files`, qui restreint l'écriture).
+2. Téléchargez `MediaFTP.exe` (environ 358 Mo) et placez-le dans un dossier à vous (évitez `Program Files`, qui restreint l'écriture).
 3. Lancez l'exécutable. Le premier démarrage est plus long.
 
-:::note Windows SmartScreen
-Le programme n'est pas signé numériquement. Si SmartScreen s'affiche, vérifiez que le fichier provient bien de cette page, puis cliquez sur *« Informations complémentaires »* → *« Exécuter quand même »*.
-:::
+### Version installée (.msi)
 
-Une version **Microsoft Store** est en cours de certification ; cette page sera mise à jour avec le lien du Store dès la publication.
+1. Téléchargez `MediaFTP_<version>_x64.msi` (environ 130 Mo) sur la page [Releases](https://github.com/dewebner/MediaFTP/releases/latest).
+2. Suivez l'assistant d'installation.
+
+:::note Windows SmartScreen
+La version portable n'est pas signée numériquement. Si SmartScreen s'affiche, vérifiez que le fichier provient bien de la page Releases, puis cliquez sur *« Informations complémentaires »* puis *« Exécuter quand même »*.
+:::
 
 ## Mise à jour
 
-Sur l'écran d'accueil, en bas à droite : *« Rechercher une mise à jour »*, puis *« Installer »* dès qu'une mise à jour apparaît. Vos réglages et votre historique sont conservés.
+Sur l'écran d'accueil, en bas à droite : *« Rechercher une mise à jour »*, puis *« Installer »* dès qu'une mise à jour apparaît. Vos réglages, vos favoris et votre historique sont conservés.
 
 ## Vidéo d'introduction
 
@@ -75,13 +107,14 @@ Voir aussi : [Politique de confidentialité complète](/confidentialite#mediaftp
 
 ## Crédits
 
-- [VLC / LibVLC](https://www.videolan.org/) — moteur de lecture vidéo
-- [LibVLCSharp](https://github.com/videolan/libvlcsharp) — wrapper .NET
-- [FluentFTP](https://github.com/robinrodricks/FluentFTP) — client FTP/FTPS
+- [VLC / LibVLC](https://www.videolan.org/) : moteur de lecture vidéo
+- [LibVLCSharp](https://github.com/videolan/libvlcsharp) : wrapper .NET
+- [FluentFTP](https://github.com/robinrodricks/FluentFTP) : client FTP/FTPS
 
 Chacun sous sa propre licence.
 
 ## Liens utiles
 
+- Microsoft Store : [voir la fiche du Store](ms-windows-store://pdp/?productid=9N0B6B407HW2)
 - Dépôt : [github.com/dewebner/MediaFTP](https://github.com/dewebner/MediaFTP)
 - Dernière version : [Releases](https://github.com/dewebner/MediaFTP/releases/latest)

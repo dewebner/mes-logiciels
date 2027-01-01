@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------
- * Thème sobre — tons LinkedIn
+ * Thème sobre : tons LinkedIn
  * Couleurs principales :
  *   - Bleu primaire  : #0a66c2 (LinkedIn blue)
  *   - Bleu foncé     : #004182
@@ -327,3 +327,17 @@ th {
 .captures__lien:hover { border-color: var(--ifm-color-primary); box-shadow: var(--site-shadow-hover); }
 .captures__lien img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
 .captures__note { font-size: .78rem; color: var(--site-color-text-muted); margin: 1.25rem 0 0; line-height: 1.5; }
+
+/* Boutons de téléchargement avec icône de marque (fiche produit) */
+.hero-dw__actions .button { display: inline-flex; align-items: center; gap: .45rem; }
+.hero-dw__actions .button img { width: 18px; height: 18px; flex: none; }
+.hero-dw__actions .button--primary img { filter: invert(1); }
+
+/* Boutons de téléchargement dans les pages de documentation */
+.boutons-store { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.5rem 0 2rem; }
+.bouton-store { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 1.1rem; border: 1px solid var(--ifm-color-primary); border-radius: 999px; background: #fff; color: var(--ifm-color-primary); font-weight: 600; font-size: .95rem; line-height: 1.5; text-decoration: none; transition: background .15s ease, color .15s ease, border-color .15s ease; }
+.bouton-store:hover { background: var(--ifm-color-primary); color: #fff; text-decoration: none; }
+.bouton-store--primary { background: var(--ifm-color-primary); color: #fff; }
+.bouton-store--primary:hover { background: var(--ifm-color-primary-dark); border-color: var(--ifm-color-primary-dark); color: #fff; }
+.bouton-store img { width: 20px; height: 20px; flex: none; }
+.bouton-store:hover img, .bouton-store--primary img { filter: invert(1); }

@@ -12,8 +12,9 @@ export default function Logiciels(): ReactNode {
         <header style={{marginBottom: '2rem', textAlign: 'center'}}>
           <h1 style={{marginBottom: '0.5rem'}}>Logiciels</h1>
           <p style={{color: 'var(--site-color-text-muted)', maxWidth: 600, margin: '0 auto'}}>
-            Chaque logiciel est publié en open source sur GitHub. Aucun service
-            tiers, aucune télémétrie. Les données restent sur votre machine.
+            Des logiciels pour Windows, proposés en version portable, en installeur
+            ou via le Microsoft Store. Vos données restent sur votre machine : aucun
+            compte, aucune télémétrie, aucune publicité.
           </p>
         </header>
 

@@ -10,7 +10,7 @@ export default function Home(): ReactNode {
         <section className="hero-dw">
           <div className="container">
             <h1>Les logiciels de Jean-Jacques</h1>
-            <p>Des logiciels pour Windows, publiés en open source.</p>
+            <p>Des logiciels pour Windows, avec vos données qui restent sur votre machine.</p>
             <Link className="button button--lg hero-dw__primary" href="https://github.com/dewebner">Voir mon GitHub</Link>
           </div>
         </section>

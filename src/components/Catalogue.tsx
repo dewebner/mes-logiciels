@@ -51,7 +51,21 @@ export default function Catalogue({showGallery = true}: CatalogueProps): ReactNo
             <p>{l.description}</p>
             <p><small>{l.system}</small></p>
             <div className="hero-dw__actions">
-              <Link className="button button--primary" href={l.download}>Télécharger</Link>
+              {l.sources.map((s) => (
+                <a
+                  key={s.href}
+                  className={
+                    s.kind === 'primary' ? 'button button--primary' : 'button button--secondary'
+                  }
+                  href={s.href}
+                  {...(s.href.startsWith('http')
+                    ? {target: '_blank', rel: 'noopener noreferrer'}
+                    : {})}
+                >
+                  <img src={withBaseUrl(s.icon)} alt="" width="18" height="18" />
+                  {s.label}
+                </a>
+              ))}
               <Link className="button button--secondary" to={l.docs}>En savoir plus</Link>
             </div>
 
