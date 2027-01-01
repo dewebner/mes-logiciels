@@ -67,12 +67,12 @@ const PRODUCTS: ProductPrivacy[] = [
       {
         label: 'Stockage local uniquement',
         text:
-          'Vos candidatures, contacts, relances, courriers et modèles de lettres sont enregistrés sur votre appareil : `donnees\\jobtrace.json` à côté de l\'exécutable en version portable, `%APPDATA%\\JobTrace\\donnees\\` en version installée, `%LOCALAPPDATA%\\JobTrace\\donnees\\` en version Microsoft Store (encore en cours de soumission), et le stockage local du navigateur (IndexedDB) en version PWA.',
+          'Vos candidatures, contacts, relances, courriers et modèles de lettres sont enregistrés sur votre appareil : `donnees\\jobtrace.json` à côté de l\'exécutable en version portable, `%APPDATA%\\JobTrace\\donnees\\` en version installée, `%LOCALAPPDATA%\\JobTrace\\donnees\\` en version Microsoft Store, et le stockage local du navigateur (IndexedDB) en version PWA.',
       },
       {
         label: 'Pas de télémétrie, pas de compte',
         text:
-          'Le logiciel n\'envoie rien sur un serveur et ne demande ni compte ni adresse e-mail. La seule connexion sortante est la recherche de mise à jour, adressée à l\'API GitHub (`api.github.com/repos/dewebner/JobTrace`). Le logiciel ne se connecte à aucun site d\'emploi ni à aucun organisme.',
+          'Le logiciel n\'envoie rien sur un serveur et ne demande ni compte ni adresse e-mail. Sur les versions Windows portable et installée, la seule connexion sortante est la recherche facultative de mise à jour, adressée à l\'API GitHub (`api.github.com/repos/dewebner/JobTrace`) : elle est désactivable dans les réglages et ne contient aucune information personnelle. Dans la version Microsoft Store, aucune requête réseau n\'est effectuée : les mises à jour sont gérées par le Store. Le logiciel ne se connecte à aucun site d\'emploi ni à aucun organisme.',
       },
       {
         label: 'Vos coordonnées restent locales',
