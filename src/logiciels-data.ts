@@ -122,4 +122,44 @@ export const LOGICIELS: Logiciel[] = [
         'Le projet existe seulement sur mon poste de développement. Le portage pour PrépaLive VP et PrépaLive VM est en cours : aucune version downloadable n’est publiée pour le moment.',
     },
   },
+  {
+    name: 'Solio v1.0.0',
+    system: 'Windows 10/11',
+    description:
+      'Logiciel de gestion pour entrepreneur individuel : clients, devis, factures, dépenses, échéances URSSAF et revenus de plateforme.',
+    logo: '/img/solio-logo.png',
+    image: '/img/solio-1-tableau-de-bord.png',
+    images: [
+      {
+        src: '/img/solio-2-clients.png',
+        alt: 'Liste des clients particuliers, professionnels avec SIRET, et clients étrangers',
+      },
+      {
+        src: '/img/solio-4-factures.png',
+        alt: 'Liste des factures avec statut d’encaissement et obligation de facturation électronique',
+      },
+      {
+        src: '/img/solio-6-echeances-urssaf.png',
+        alt: 'Échéancier fiscal et social avec les déclarations de chiffre d’affaires',
+      },
+      {
+        src: '/img/solio-7-revenus.png',
+        alt: 'Revenus de plateforme par service, après frais et retenue',
+      },
+    ],
+    sources: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/dewebner/solio',
+        icon: '/img/github.svg',
+        kind: 'primary',
+      },
+    ],
+    docs: '/docs/solio',
+    statut: {
+      label: 'Première version en cours de publication',
+      detail:
+        'Les installeurs Windows (portable, MSI et NSIS) sont prêts et attendent la publication de la release GitHub. La version Microsoft Store n’est pas encore disponible.',
+    },
+  },
 ];

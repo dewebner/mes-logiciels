@@ -12,6 +12,14 @@ type CatalogueProps = {
   showGallery?: boolean;
 };
 
+/**
+ * Un lien est externe dès qu'il contient un protocole (https://, mais aussi
+ * ms-windows-store://). Ces liens s'ouvrent tous dans un nouvel onglet : le
+ * lien Microsoft Store ouvrirait sinon le Store dans l'onglet courant et
+ * ferait perdre la page du site.
+ */
+const estLienExterne = (href: string): boolean => /^[a-z][a-z0-9+.-]*:/i.test(href);
+
 export default function Catalogue({showGallery = true}: CatalogueProps): ReactNode {
   const {withBaseUrl} = useBaseUrlUtils();
   return (
@@ -64,7 +72,7 @@ export default function Catalogue({showGallery = true}: CatalogueProps): ReactNo
                     s.kind === 'primary' ? 'button button--primary' : 'button button--secondary'
                   }
                   href={s.href}
-                  {...(s.href.startsWith('http')
+                  {...(estLienExterne(s.href)
                     ? {target: '_blank', rel: 'noopener noreferrer'}
                     : {})}
                 >

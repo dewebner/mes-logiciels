@@ -137,6 +137,48 @@ const PRODUCTS: ProductPrivacy[] = [
       href: '/docs/prepalive',
     },
   },
+  {
+    slug: 'solio',
+    name: 'Solio',
+    intro:
+      'Solio est un logiciel de gestion pour entrepreneur individuel (clients, devis, factures, dépenses, échéances URSSAF, revenus de plateforme). Il fonctionne entièrement hors ligne : aucun compte, aucun serveur, aucune télémétrie. Vos données financières et vos données clients restent sur votre poste.',
+    bullets: [
+      {
+        label: 'Stockage local uniquement',
+        text:
+          'Vos clients, devis, factures, dépenses, échéances, revenus et réglages sont enregistrés sur votre poste : dossier `solio-data\\` à côté de l\'exécutable en version portable, données de l\'application Windows en version installée ou sur le Microsoft Store, et stockage local du navigateur (IndexedDB) en version web.',
+      },
+      {
+        label: 'Aucun envoi, aucun compte',
+        text:
+          'Le logiciel ne crée aucun compte, ne demande aucune adresse e-mail et n\'envoie rien à un serveur. La seule requête sortante est la vérification de mise à jour, adressée à GitHub (`github.com/dewebner/solio/releases/latest/download/latest.json`), avec vérification de la signature du manifeste.',
+      },
+      {
+        label: 'Vos données clients sont sensibles',
+        text:
+          'SIRET, adresses, téléphones, e-mails, chiffre d\'affaires et documents de facturation sont stockés en clair dans les données locales. Exportez régulièrement une sauvegarde JSON : ce fichier contient l\'ensemble de vos données, ne le partagez pas et ne le mettez pas dans un espace de stockage public.',
+      },
+      {
+        label: 'Sauvegarde à vous, en local',
+        text:
+          'La sauvegarde JSON et la restauration se font depuis l\'écran Réglages, sur votre poste. Aucun espace de stockage en ligne, aucune synchronisation cloud et aucun partage en réseau ne sont proposés : la conservation de vos données vous appartient.',
+      },
+      {
+        label: 'Exports sur votre disque',
+        text:
+          'Les exports CSV, JSON et le document de facture imprimable sont écrits par votre navigateur ou par l\'application, à l\'emplacement que vous choisissez. Les fichiers contiennent les mêmes informations que les données locales.',
+      },
+      {
+        label: 'Captures d\'écran du site',
+        text:
+          'Les captures publiées sur ce site proviennent du mode démonstration de Solio, avec un jeu de données entièrement fictif : entreprises, SIRET, adresses, téléphones et e-mails ont été inventés. Aucun client réel n\'y figure.',
+      },
+    ],
+    link: {
+      label: 'Voir la documentation de Solio',
+      href: '/docs/solio',
+    },
+  },
 ];
 
 export default function Confidentialite(): ReactNode {
@@ -181,7 +223,13 @@ export default function Confidentialite(): ReactNode {
             <li>
               <strong>Contact :</strong> pour toute question concernant vos
               données, ouvrez une issue sur le dépôt GitHub&nbsp;
-              <a href="https://github.com/dewebner/mes-logiciels">dewebner/mes-logiciels</a>.
+              <a
+                href="https://github.com/dewebner/mes-logiciels"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                dewebner/mes-logiciels
+              </a>.
             </li>
           </ul>
         </section>

@@ -1,0 +1,151 @@
+---
+id: solio
+title: Solio
+sidebar_position: 4
+---
+
+# Solio
+
+<img src="/img/solio-logo.png" alt="Logo de Solio" width="96" />
+
+Logiciel de gestion pour **entrepreneur individuel** (EI, micro-entrepreneur), entièrement
+en français : clients, devis, factures, dépenses, échéances URSSAF et revenus de
+plateforme, sans compte et sans serveur.
+
+<div className="boutons-store">
+  <a className="bouton-store bouton-store--primary" href="https://github.com/dewebner/solio" target="_blank" rel="noopener noreferrer">
+    <img src="/img/github.svg" width="20" height="20" alt="" />
+    GitHub
+  </a>
+</div>
+
+:::info Première version en cours de publication
+Les installeurs Windows (portable, MSI et NSIS) sont construits et attendent la
+publication de la release GitHub. **La version Microsoft Store n’est pas encore
+disponible** : elle nécessite une soumission dans l’Espace Partenaires, puis la
+validation de Microsoft.
+:::
+
+## Fonctionnalités
+
+- **Tableau de bord** : chiffre d’affaires encaissé du mois, du trimestre et de l’année,
+  CA sur 12 mois glissants, comparaison aux plafonds de la micro-entreprise,
+  cotisations URSSAF estimées, factures en retard et prochaines échéances.
+- **Clients** : particuliers, professionnels (avec SIRET) et clients étrangers.
+- **Devis** : lignes détaillées, durée de validité, statut, conversion en facture en un
+  clic.
+- **Factures** : numérotation séquentielle, calcul HT / TVA / TTC, mention de franchise
+  en base, encaissement (partiel ou total), relance, échéance de paiement, export
+  imprimable.
+- **Dépenses** : charges par catégorie, montants HT et TTC, justificatif, et respect de
+  la franchise de TVA.
+- **Échéances & URSSAF** : échéancier fiscal et social, déclarations de chiffre
+  d’affaires avec calcul des cotisations.
+- **Revenus de plateforme** : Twitch, YouTube, Patreon, Stripe et autres versements
+  sans facture, avec les frais et la retenue, et l’import d’un CSV.
+- **Réglages** : profil de l’entreprise, régime de TVA, taux de cotisations, préfixe de
+  facturation, sauvegarde et restauration JSON.
+- **Facturation électronique** : chaque facture détermine son obligation
+  (e-invoicing B2B France ou e-reporting B2C et étranger) selon le calendrier
+  français en vigueur.
+
+## Captures d'écran
+
+Les captures ci-dessous utilisent le **mode démonstration** de Solio, avec un jeu de
+données entièrement fictif : entreprises, SIRET, adresses, téléphones et e-mails ont
+été inventés. Aucun client réel et aucune donnée financière réelle n'y apparaît.
+
+### Tableau de bord
+
+![Tableau de bord de Solio](/img/solio-1-tableau-de-bord.png)
+
+### Clients
+
+![Liste des clients dans Solio](/img/solio-2-clients.png)
+
+### Devis
+
+![Liste des devis dans Solio](/img/solio-3-devis.png)
+
+### Factures
+
+![Liste des factures dans Solio](/img/solio-4-factures.png)
+
+### Dépenses
+
+![Liste des dépenses dans Solio](/img/solio-5-depenses.png)
+
+### Échéances & URSSAF
+
+![Échéancier URSSAF de Solio](/img/solio-6-echeances-urssaf.png)
+
+### Revenus de plateforme
+
+![Revenus de plateforme dans Solio](/img/solio-7-revenus.png)
+
+### Réglages
+
+![Réglages de Solio](/img/solio-8-reglages.png)
+
+## Versions Windows
+
+Solio est prévu sous **quatre formes**, toutes fonctionnant hors ligne :
+
+| Version | Pour qui | Où sont les données |
+| --- | --- | --- |
+| **Portable** (`solio-portable.exe`) | Test, clé USB, poste sans installation | `solio-data\` à côté de l'exécutable |
+| **Installée** (`.msi`) | Déploiement entreprise, GPO | Données de l'application Windows |
+| **Installée** (`.exe` NSIS) | Installation utilisateur classique | Données de l'application Windows |
+| **Microsoft Store** (`.msix`) | Installation et mises à jour par le Store | Données de l'application Windows |
+
+Le fichier de sauvegarde JSON est identique pour toutes les versions : exportez depuis
+la version portable, restaurez dans la version installée.
+
+## Mise à jour
+
+Le canal de mise à jour utilise le plugin Tauri Updater. Les installeurs MSI et NSIS
+sont **signés** (ed25519) et publiés avec un manifeste `latest.json`. Au démarrage,
+l'application vérifie la présence d'une nouvelle version et propose la mise à jour
+silencieuse.
+
+Le Store gère ses propres mises à jour.
+
+## Architecture
+
+Le logiciel est construit sur le même moteur que JobTrace : TypeScript strict, domaine
+pur et testable, interface de stockage unique, sauvegarde JSON complète, exports CSV et
+JSON, écrans React, tests Vitest.
+
+```
+src/core/domain/    Types, règles métier (calculs de TVA, cotisations, échéances)
+src/core/store/     Interface Stockage et implémentations (navigateur, Tauri, mémoire)
+src/core/export/    CSV, JSON et document imprimable
+src/ui/ecrans/      TableauDeBord, Clients, Devis, Factures, Depenses, Echeances, Reglages
+src-tauri/          Coque Windows (Tauri 2) et mise à jour
+```
+
+Les identifiants sont des **ULID** (tri chronologique), les dates sont stockées en ISO
+8601 et affichées au format français.
+
+## Données et confidentialité
+
+Toutes vos données restent sur votre poste. Le logiciel n'utilise aucun compte, aucun
+service en ligne et aucune téléMétrie. La seule requête sortante est la vérification de
+mise à jour, adressée à GitHub.
+
+Comme il s'agit de données financières et de données clients, sauvegardez
+régulièrement votre export JSON et ne partagez jamais votre dossier `solio-data\`.
+
+Voir aussi : [Politique de confidentialité complète](/confidentialite#solio).
+
+## Crédits
+
+- [Tauri 2](https://tauri.app/) : coque Windows et mises à jour
+- [React](https://react.dev/) et [Vite](https://vite.dev/) : interface
+- [Vitest](https://vitest.dev/) : tests
+
+Chacun sous sa propre licence.
+
+## Liens utiles
+
+- Dépôt : [github.com/dewebner/solio](https://github.com/dewebner/solio)

@@ -11,7 +11,14 @@ export default function Home(): ReactNode {
           <div className="container">
             <h1>Les logiciels de Jean-Jacques</h1>
             <p>Des logiciels pour Windows, avec vos données qui restent sur votre machine.</p>
-            <Link className="button button--lg hero-dw__primary" href="https://github.com/dewebner">Voir mon GitHub</Link>
+            <Link
+              className="button button--lg hero-dw__primary"
+              href="https://github.com/dewebner"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Voir mon GitHub
+            </Link>
           </div>
         </section>
         <section className="container vitrine">

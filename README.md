@@ -7,7 +7,6 @@ Le site de présentation des logiciels Windows de Jean-Jacques, construit avec
 - **Page d'accueil** : présentation et liens vers les downloads.
 - **Logiciels** : le catalogue complet, avec aperçu de chaque logiciel.
 - **Confidentialité** : comment chaque logiciel traite vos données.
-- **Actualités** : les nouveautés, sous forme de billets de blog.
 
 ## Logiciels publiés
 
@@ -16,12 +15,12 @@ Le site de présentation des logiciels Windows de Jean-Jacques, construit avec
 | [MediaFTP](https://github.com/dewebner/MediaFTP) | Médiacenter FTP/FTPS pour Windows | [Microsoft Store](ms-windows-store://pdp/?productid=9N0B6B407HW2) · [GitHub](https://github.com/dewebner/MediaFTP/releases/latest) |
 | [JobTrace](https://github.com/dewebner/JobTrace) | Suivi de recherche d'emploi | [GitHub](https://github.com/dewebner/JobTrace/releases/latest) |
 | [PrépaLive](https://github.com/dewebner/PrepaLive) | Logistique de préparation de commandes (en développement) | [GitHub](https://github.com/dewebner/PrepaLive) |
+| [Solio](https://github.com/dewebner/solio) | Gestion pour entrepreneur individuel | [GitHub](https://github.com/dewebner/solio) |
 
 ## Structure
 
 ```
 docs/          une page de documentation par logiciel (sidebars.ts les ordonne)
-blog/          les actualités
 src/pages/     accueil, catalogue, confidentialité
 src/components/Catalogue.tsx   rendu des fiches, alimenté par src/logiciels-data.ts
 src/css/custom.css             thème sobre (palette LinkedIn)
@@ -56,7 +55,7 @@ définie dans `docusaurus.config.ts` :
 SITE_URL=https://dewebner-mes-logiciels.wasmer.app npm run build
 ```
 
-Sans cette variable, `build/` ne contient ni `sitemap.xml` ni les flux du blog, et les
+Sans cette variable, `build/` ne contient pas de `sitemap.xml`, et les
 liens canoniques pointent vers `http://localhost:3000`.
 
 ## Notes Wasmer
