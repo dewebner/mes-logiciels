@@ -6,7 +6,7 @@ import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
  * (Voir `docs/<slug>.mdx` : `id` du front-matter.)
  */
 const sidebars: SidebarsConfig = {
-  logicielsSidebar: ['mediaftp', 'jobtrace'],
+  logicielsSidebar: ['mediaftp', 'jobtrace', 'prepalive'],
 };
 
 export default sidebars;

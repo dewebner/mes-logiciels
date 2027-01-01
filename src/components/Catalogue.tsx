@@ -50,6 +50,12 @@ export default function Catalogue({showGallery = true}: CatalogueProps): ReactNo
             <h3>{l.name}</h3>
             <p>{l.description}</p>
             <p><small>{l.system}</small></p>
+            {l.statut && (
+              <p className="fiche__statut">
+                <strong>{l.statut.label}</strong>
+                <span>{l.statut.detail}</span>
+              </p>
+            )}
             <div className="hero-dw__actions">
               {l.sources.map((s) => (
                 <a

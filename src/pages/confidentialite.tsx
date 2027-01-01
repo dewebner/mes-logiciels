@@ -100,6 +100,43 @@ const PRODUCTS: ProductPrivacy[] = [
       href: '/docs/jobtrace',
     },
   },
+  {
+    slug: 'prepalive',
+    name: 'PrépaLive',
+    intro:
+      'PrépaLive est un logiciel de logistique de préparation de commandes, prévu pour fonctionner avec un simple dossier partagé (partage Windows, disque réseau ou dossier synchronisé). Aucune version n\'est publiée pour le moment : le projet existe seulement sur le poste de développement de l\'auteur, et le portage pour les deux exécutables (PrépaLive VP et PrépaLive VM) est en cours. Les règles ci-dessous décrivent le comportement du logiciel tel qu\'il est écrit.',
+    bullets: [
+      {
+        label: 'Stockage dans le dossier que vous choisissez',
+        text:
+          'Les bons de préparation, les livraisons, l\'équipe, le journal et les réglages sont écrits dans le dossier du dépôt que vous désignez : un fichier JSON par bon de préparation, un par livraison, un par collaborateur, un par jour de journal, plus `reglages.json`. Un second mode, « poste seul », garde tout dans le navigateur (IndexedDB) sur ce poste.',
+      },
+      {
+        label: 'Aucun serveur, aucune donnée envoyée',
+        text:
+          'Le logiciel ne fait transiter vos données par aucun serveur : il lit et écrit directement les fichiers du dossier que vous avez choisi, sur votre réseau ou votre disque. Aucune connexion sortante n\'est établie, en dehors de votre propre partage ou de votre dossier synchronisé.',
+      },
+      {
+        label: 'Identité de poste conservée sur le PC',
+        text:
+          'Le nom de la machine, l\'identifiant du poste de travail et la personne connectée sont mémorisés dans le navigateur ou dans les réglages du poste. Ils ne sont jamais écrits dans le dossier partagé, qui ne contient donc que les données de l\'atelier (bons, livraisons, équipe, journal).',
+      },
+      {
+        label: 'Le journal est une donnée sensible',
+        text:
+          'Pour chaque action, le journal enregistre une personne, une machine, une édition, un rôle, une action, une cible et une heure. C\'est une trace d\'activité à traiter comme telle : elle reste dans votre dossier et disparaît avec lui.',
+      },
+      {
+        label: 'Captures d\'écran du site',
+        text:
+          'Les captures publiées sur ce site proviennent d\'un jeu de démonstration entièrement fictif : clients, transporteurs, plaques, collaborateurs, identifiants de poste et de machine ont été inventés. Aucun dossier de dépôt réel et aucun nom de machine réel n\'y figure.',
+      },
+    ],
+    link: {
+      label: 'Voir la documentation de PrépaLive',
+      href: '/docs/prepalive',
+    },
+  },
 ];
 
 export default function Confidentialite(): ReactNode {

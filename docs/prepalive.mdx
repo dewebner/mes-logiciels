@@ -1,0 +1,220 @@
+---
+id: prepalive
+title: PrépaLive
+sidebar_position: 3
+---
+
+# PrépaLive
+
+<img src="/img/prepalive-logo.png" alt="Logo de PrépaLive" width="96" />
+
+Logiciel de **logistique de préparation de commandes**, en français, pour un dépôt qui
+fonctionne aujourd'hui avec deux fichiers Excel partagés sur un disque distant.
+
+Il remplace l’onglet par date d’expédition, la prise en charge par les initiales et la
+zone de stockage des palettes, ainsi que le second fichier qui suivait les heures camion,
+cariste et quai.
+
+<div className="boutons-store">
+  <a className="bouton-store" href="https://github.com/dewebner/PrepaLive" target="_blank" rel="noopener noreferrer">
+    <img src="/img/github.svg" width="20" height="20" alt="" />
+    GitHub
+  </a>
+</div>
+
+:::warning Projet en développement, pas encore distribué
+PrépaLive n’existe aujourd’hui que sur mon poste de développement : **aucune version
+n’est publiée**, et le dépôt GitHub ne contient pour l’instant que la description du
+projet. Le **portage** est en cours pour les deux exécutables : **PrépaLive VP** et
+**PrépaLive VM**. Cette page présente le logiciel tel qu’il est, et sera mise à jour dès
+la première version distribuable.
+:::
+
+## Deux éditions
+
+PrépaLive se distribue en **deux exécutables**, chacun avec son édition figée à la
+compilation (elle ne peut pas être changée depuis l’interface) :
+
+| Exécutable | Édition | Droits |
+| --- | --- | --- |
+| **PrépaLive-VP.exe** | Version Préparateur | Préparer, terminer, saisir les zones, horodater les camions. Pas de création de BP, pas de réglages. |
+| **PrépaLive-VM.exe** | Version Manager | Tout : BP, équipe, zones et quais, mode d’accès, journal. |
+
+Plusieurs postes peuvent avoir le VM, et autant de VP que de postes d’atelier.
+
+**Garde-fou** : chaque opération est vérifiée **avant** toute écriture dans le dépôt.
+
+- en édition **VP**, les droits de gestion (créer, modifier ou supprimer un BP, l’équipe,
+  les paramètres, le journal) sont retirés, même à un manager ;
+- même en **VM**, un préparateur ou un cariste connecté sur le PC du manager n’a pas les
+  droits du manager : le rôle suit la personne choisie dans le menu de gauche ;
+- l’identité du poste et la personne connectée sont mémorisées **sur le PC**, pas dans le
+  dépôt : elles ne sont pas un paramètre partagé.
+
+## Un dépôt de fichiers, pas un serveur
+
+PrépaLive travaille **directement dans un dossier partagé**, comme l’Excel sur le disque
+distant, mais sans verrouillage de fichier ni corruption :
+
+```
+\\serveur\partage\prepalive\      (ou  Z:\prepalive, ou un dossier synchronisé)
+├── commandes\BP-1042.json        un fichier par Bon de Préparation
+├── commandes\BP-1043.json
+├── livraisons\dlv_1.json         un fichier par livraison
+├── utilisateurs\usr_ml.json      un fichier par collaborateur
+├── journal\2026-12-29.json       une entrée par action
+└── reglages.json
+```
+
+- **Un fichier par enregistrement** : deux postes qui préparent deux BP différents
+  n’écrivent jamais le même fichier, donc aucune modification n’est perdue.
+- **Écriture atomique** (fichier temporaire puis renommage) : jamais de fichier à moitié
+  écrit.
+- **Fusion avant écriture** : avant d’écrire un BP, sa version sur le disque est relue et
+  la modification est appliquée par-dessus, ce qu’un autre poste a fait entre-temps est
+  conservé.
+- **Synchronisation par scrutation** (toutes les 2 s) : les fichiers modifiés par les
+  autres postes sont rechargés et l’écran se met à jour.
+- **Exclusivité** : si un préparateur a pris une palette, un autre poste ne peut pas la
+  prendre : le conflit est refusé avec un message explicite.
+
+Deux modes de dépôt, choisis dans **Réglages puis Dépôt** :
+
+| Mode | Usage |
+| --- | --- |
+| **Dossier partagé (fichiers)** | Mode par défaut : un disque réseau, un partage Windows, un dossier OneDrive ou Nextcloud. Aucun serveur. |
+| **Ce poste seul** | Travail hors ligne, les données restent dans le navigateur (IndexedDB). |
+
+## Ce que fait le logiciel
+
+- **Bon de préparation (BP)** : numéro de BP, plan de transport, client, date
+  d’expédition, zone de stockage, préparateurs affectés (plusieurs possibles) et
+  commentaire.
+- **Catégories personnalisables** : les colonnes du bon (`PRECH`, `APPUIS`, `DECO` par
+  défaut) sont renommables, ajoutables, retirables et ordonnables par le manager. L’ordre
+  défini par le manager est l’ordre de préparation : une catégorie terminée avant la
+  précédente est signalée.
+- **Réglages en onglets** (édition VM) : Dépôt, Équipe, Zones & quais, Catégories,
+  Exporter / sauvegarder.
+- **Prise en charge d’une catégorie** : plusieurs personnes peuvent prendre la même
+  catégorie d’un BP. Celle qui a la main clique sur « Prête » : la catégorie du
+  chargement est déclarée prête et ses palettes passent en `X`.
+- **Trois temps de préchargement** : `PRECH` (palette complète), `APPUIS` (palette
+  incomplète posée sur une complète) et `DECO` (décolletage). Une ligne `DECO` terminée
+  avant les `APPUIS` est signalée.
+- **Palettes** : jamais de quantité pré-remplie. Chaque palette affiche `O` (à faire ou en
+  cours) ou `X` (faite), sa zone et son compteur **CTRLEADER** (nombre de palettes
+  réellement au sol, facultatif).
+- **Poste de travail** : les préparateurs partagent les PC ; le menu de gauche permet de
+  choisir qui est connecté. Ce choix est mémorisé sur le poste et signe toutes les prises
+  en charge.
+- **Tableau de bord** : panneau « À préparer » sur les 7 prochains jours, avec les BP en
+  retard et les BP sans date, tuiles de synthèse, charge par date, livraisons du jour et
+  qui prépare quoi.
+- **Livraisons & quais** : un bouton par étape du camion (arrivée, début de chargement,
+  fin de chargement, départ), initiales du cariste, quai et durée de chargement calculée.
+- **Exports** : Excel (un onglet par date d’expédition, plus livraisons et synthèse), CSV
+  (séparateur `;`, UTF-8 avec BOM), sauvegarde et import JSON.
+
+## Captures d'écran
+
+Les captures ci-dessous utilisent un **jeu de démonstration entièrement fictif** :
+clients, transporteurs, plaques d’immatriculation, collaborateurs et noms de postes ont
+été inventés. Aucun dossier de dépôt réel et aucun nom de machine réel n’y apparaît.
+
+### Tableau de bord (édition VM)
+
+Les BP du jour et des 7 jours suivants, ceux qui sont en retard, ceux qui sont prêts à
+charger et le nombre de palettes.
+
+![Tableau de bord de PrépaLive](/img/prepalive-1-tableau-de-bord.png)
+
+### Préparations (édition VP)
+
+L’écran de l’atelier : les trois catégories en colonnes, les palettes, leur zone, le
+nombre de palettes au sol et les boutons « Je prends » et « Prête ».
+
+![Écran Préparations dePrépaLive](/img/prepalive-2-preparations-atelier.png)
+
+### Bon de préparation (édition VM)
+
+Le détail d’un BP : date d’expédition, zone, préparateurs affectés, et les palettes
+regroupées par catégorie.
+
+![Bon de préparation de PrépaLive](/img/prepalive-3-bon-de-preparation.png)
+
+### Livraisons & quais
+
+Les camions du jour avec leur transporteur, leur quai, les heures d’arrivée, de
+chargement et de départ, la durée calculée et le cariste.
+
+![Écran Livraisons et quais de PrépaLive](/img/prepalive-4-livraisons-quais.png)
+
+### Journal
+
+Qui a fait quoi, sur quel poste et sur quelle machine, avec un export CSV.
+
+![Écran Journal de PrépaLive](/img/prepalive-5-journal.png)
+
+### Réglages
+
+Le mode d’accès au dépôt, l’équipe, les zones, les quais et les catégories.
+
+![Écran Réglages de PrépaLive](/img/prepalive-6-reglages.png)
+
+## Premier lancement
+
+Au démarrage, si le logiciel ne connaît pas encore le dossier du dépôt, ou si le partage
+n’est pas accessible, il affiche l’écran **« Choisir le dossier du dépôt »** : le chemin
+à saisir ou le bouton **Parcourir**. Le choix est mémorisé sur le poste. On peut aussi
+choisir **« Travailler sur ce poste seul »**.
+
+L’équipe (dossier `utilisateurs/`), les BP, les livraisons et le journal sont dans ce
+dossier : aucune personne n’est incorporée dans le logiciel.
+
+## Journal : qui a fait quoi
+
+Chaque action (création de BP, prise en charge, palette terminée, horodatage d’un camion,
+changement de personne, ouverture d’un poste) est écrite dans
+`journal\<AAAA-MM-JJ>.json` avec : personne (initiales), nom, machine (nom du poste
+Windows ou identifiant du navigateur), édition (VP ou VM), rôle, action, cible et heure.
+
+Le manager le consulte dans l’écran **Journal** (édition VM) et l’exporte en CSV.
+
+## Architecture
+
+```
+src/core/domain/     types et règles métier (progression, ordre des catégories, filtres)
+src/core/store/       interface de stockage et implémentations
+                      · stockageDepot        dépôt de fichiers partagé (un fichier par BP)
+                      · fournisseurNavigateur File System Access API (Chrome et Edge)
+                      · fournisseurTauri      accès disque Rust (Windows, chemins UNC)
+                      · stockageLocal        poste seul (IndexedDB)
+src/core/export/      exports Excel et CSV
+src/ui/               écrans React
+src-tauri/            coque Windows (Tauri 2), accès direct aux partages réseau
+```
+
+## Données et confidentialité
+
+Les données du dépôt (bons de préparation, livraisons, équipe, journal) vivent dans un
+dossier que vous choisissez : un partage Windows, un disque réseau ou un dossier
+synchronisé. **Aucun serveur intermediary n’est utilisé**, et aucune donnée n’est envoyée
+en dehors de ce dossier.
+
+L’identifiant de poste, le nom de la machine et la personne connectée sont mémorisés
+**sur le PC** uniquement.
+
+Voir aussi : [Politique de confidentialité complète](/confidentialite#prepalive).
+
+## Crédits
+
+- [Tauri 2](https://tauri.app/) : coque native Windows (Rust et WebView2)
+- [React](https://react.dev/) et [Vite](https://vite.dev/) : interface
+- [ExcelJS](https://github.com/exceljs/exceljs) : export Excel
+
+Chacun sous sa propre licence.
+
+## Liens utiles
+
+- Dépôt : [github.com/dewebner/PrepaLive](https://github.com/dewebner/PrepaLive)

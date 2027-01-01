@@ -22,6 +22,8 @@ export type Logiciel = {
   images?: {src: string; alt: string}[];
   sources: Source[];
   docs: string;
+  /** Bandeau d'information (projet en cours, indisponible, etc.). */
+  statut?: {label: string; detail: string};
 };
 
 export const LOGICIELS: Logiciel[] = [
@@ -82,5 +84,42 @@ export const LOGICIELS: Logiciel[] = [
       },
     ],
     docs: '/docs/jobtrace',
+  },
+  {
+    name: 'PrépaLive',
+    system: 'Windows 10/11 · éditions VP et VM',
+    description:
+      'Logiciel de logistique de préparation de commandes, en français : bons de préparation, palettes, zones, quais et journal, en direct dans un simple dossier partagé.',
+    logo: '/img/prepalive-logo.png',
+    image: '/img/prepalive-1-tableau-de-bord.png',
+    images: [
+      {
+        src: '/img/prepalive-2-preparations-atelier.png',
+        alt: 'Écran Préparations de l’édition VP : les catégories PRECH, APPUIS et DECO, les palettes et les boutons « Je prends »',
+      },
+      {
+        src: '/img/prepalive-3-bon-de-preparation.png',
+        alt: 'Bon de préparation détaillé : palettes par catégorie, zone de stockage et préparateurs affectés',
+      },
+      {
+        src: '/img/prepalive-4-livraisons-quais.png',
+        alt: 'Écran Livraisons & quais : camions, heures de chargement, durée et cariste',
+      },
+      {
+        src: '/img/prepalive-5-journal.png',
+        alt: 'Écran Journal : qui a fait quoi, sur quel poste et sur quelle machine',
+      },
+      {
+        src: '/img/prepalive-6-reglages.png',
+        alt: 'Écran Réglages : mode d’accès au dépôt, équipe, zones, quais et catégories',
+      },
+    ],
+    sources: [],
+    docs: '/docs/prepalive',
+    statut: {
+      label: 'En développement, pas encore distribué',
+      detail:
+        'Le projet existe seulement sur mon poste de développement. Le portage pour PrépaLive VP et PrépaLive VM est en cours : aucune version downloadable n’est publiée pour le moment.',
+    },
   },
 ];

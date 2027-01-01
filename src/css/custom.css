@@ -328,6 +328,11 @@ th {
 .captures__lien img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
 .captures__note { font-size: .78rem; color: var(--site-color-text-muted); margin: 1.25rem 0 0; line-height: 1.5; }
 
+/* Bandeau de statut (projet en développement, etc.) */
+.fiche__statut { margin: 1rem 0 0; padding: .75rem .9rem; border-left: 3px solid #b45309; border-radius: 4px; background: #fffbeb; font-size: .88rem; line-height: 1.5; }
+.fiche__statut strong { display: block; color: #92400e; margin-bottom: .15rem; }
+.fiche__statut span { color: var(--site-color-text-muted); }
+
 /* Boutons de téléchargement avec icône de marque (fiche produit) */
 .hero-dw__actions .button { display: inline-flex; align-items: center; gap: .45rem; }
 .hero-dw__actions .button img { width: 18px; height: 18px; flex: none; }
@@ -340,4 +345,5 @@ th {
 .bouton-store--primary { background: var(--ifm-color-primary); color: #fff; }
 .bouton-store--primary:hover { background: var(--ifm-color-primary-dark); border-color: var(--ifm-color-primary-dark); color: #fff; }
 .bouton-store img { width: 20px; height: 20px; flex: none; }
+.bouton-store p { margin: 0; }
 .bouton-store:hover img, .bouton-store--primary img { filter: invert(1); }

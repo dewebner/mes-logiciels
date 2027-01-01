@@ -15,6 +15,7 @@ Le site de présentation des logiciels Windows de Jean-Jacques, construit avec
 | --- | --- | --- |
 | [MediaFTP](https://github.com/dewebner/MediaFTP) | Médiacenter FTP/FTPS pour Windows | [Microsoft Store](ms-windows-store://pdp/?productid=9N0B6B407HW2) · [GitHub](https://github.com/dewebner/MediaFTP/releases/latest) |
 | [JobTrace](https://github.com/dewebner/JobTrace) | Suivi de recherche d'emploi | [GitHub](https://github.com/dewebner/JobTrace/releases/latest) |
+| [PrépaLive](https://github.com/dewebner/PrepaLive) | Logistique de préparation de commandes (en développement) | [GitHub](https://github.com/dewebner/PrepaLive) |
 
 ## Structure
 
